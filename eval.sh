@@ -1,9 +1,9 @@
 #!/bin/bash
 # =============================================================================
-# Urdu MMLU — zero-shot, 3-shot, 5-shot evaluation via lm-evaluation-harness
+# Urdu MMLU — 1-shot, 3-shot, 5-shot evaluation via lm-evaluation-harness
 #
-# Models  : Llama-3.2-3B-Instruct | gemma-3-4b-it | Phi-4-mini-instruct
-# Shots   : 0, 3, 5  (tasks registered in lm-eval-harness as urdummlu_*)
+# Models  : see MODELS below (reported runs: Llama-3.1-8B-Instruct, gemma-3-4b-it, Qwen3-8B, Qwen3-4B-Instruct-2507)
+# Shots   : 1, 3, 5  (tasks registered in lm-eval-harness as urdummlu_*)
 # Metric  : exact_match on "Answer key: X" (generate_until)
 # Data    : data/26-eval/mcqs_eval.jsonl (test) | data/26-eval/mcqs_dev.json (few-shot)
 # Results : output/lm_eval/<model_slug>/

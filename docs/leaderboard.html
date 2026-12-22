@@ -7,24 +7,25 @@
   <meta name="description" content="Leaderboard for UrduMMLU: A Massive Multitask Benchmark for Urdu Language Understanding" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, #f8fafc 55%, #eef2f7 100%); }
+    body { background: #ffffff; }
     .section { max-width: 96rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
     .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
     .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 1rem; border: 1px solid #e5e7eb; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); font-size: .95rem; text-decoration: none; color: #1f2937; cursor: pointer; }
     .btn:hover { box-shadow: 0 6px 14px rgba(0,0,0,.08); }
     /* Tab buttons */
     .tab-btn { padding: .45rem 1.1rem; border-radius: .75rem; border: 1px solid #e5e7eb; background: #f9fafb; font-size: .9rem; cursor: pointer; color: #6b7280; transition: all .15s; }
-    .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; font-weight: 600; }
+    .tab-btn.active { background: #3C7C2A; color: #fff; border-color: #3C7C2A; font-weight: 600; }
     /* Table */
     table { width: 100%; border-collapse: collapse; min-width: 860px; }
-    thead th { position: sticky; top: 0; background: #f8fafc; z-index: 2; }
+    thead th { position: sticky; top: 0; background: #fbfcfa; z-index: 2; }
     th, td { padding: .6rem .7rem; text-align: center; border-bottom: 1px solid #e5e7eb; vertical-align: middle; font-size: .875rem; white-space: nowrap; }
     th:first-child, td:first-child { text-align: left; white-space: nowrap; }
     td:first-child { font-weight: 500; }
+    #zero-shot-table th:nth-child(2), #zero-shot-table td:nth-child(2) { text-align: left; font-weight: 500; }
     /* Group row */
-    .group-row td { background: #f1f5f9; font-weight: 700; font-style: italic; text-align: left !important; color: #334155; font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }
+    .group-row td { background: #eef1e2; font-weight: 700; font-style: italic; text-align: left !important; color: #2f4a22; font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }
     /* Highlight best */
-    .best { font-weight: 700; color: #1d4ed8; }
+    .best { font-weight: 700; color: #3C7C2A; }
     .best-group { font-weight: 700; }
     /* Inv% badge */
     .inv-low { color: #166534; }
@@ -34,13 +35,13 @@
     .note { font-size: .8rem; color: #6b7280; margin-top: .75rem; }
     /* Rank badge */
     .rank-1 { background: #fef3c7; color: #92400e; }
-    .rank-2 { background: #f1f5f9; color: #475569; }
+    .rank-2 { background: #eef1e2; color: #4b5a3c; }
     .rank-3 { background: #fef9ef; color: #92400e; }
     .rank { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: .75rem; font-weight: 700; line-height: 1.5rem; text-align: center; }
     sup { font-size: .65em; vertical-align: super; }
   </style>
 </head>
-<body class="text-gray-800 selection:bg-blue-200/40">
+<body class="text-gray-800 selection:bg-lime-200/50">
 
   <!-- Header -->
   <header class="section pt-10 pb-4">
@@ -62,7 +63,7 @@
   <section class="section py-4">
     <div class="card p-4">
       <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
-        <h2 class="text-lg font-semibold">Zero-Shot Evaluation — Accuracy (%) ↑</h2>
+        <h2 class="text-lg font-semibold">Zero-Shot Evaluation: Accuracy (%) ↑</h2>
         <!-- Prompt toggle -->
         <div class="flex gap-2 items-center">
           <span class="text-sm text-gray-500">Prompt language:</span>
@@ -87,196 +88,158 @@
             </tr>
           </thead>
           <tbody>
-            <!-- ────── Open-source > 25B ────── -->
-            <tr class="group-row"><td colspan="9">Open-source Models — &gt; 25B Parameters</td></tr>
-            <!-- DeepSeek-V4-Flash -->
-            <tr data-en="82.41,97.49,68.71,90.05,89.85,86.44,0.1" data-ur="81.42,97.57,67.32,88.95,89.44,84.88,0.3">
+            <tr class="group-row"><td colspan="9">Open-weight Models: &gt; 25B Parameters</td></tr>
+            <tr data-en="82.45,97.38,68.79,90.09,90.03,86.56,0.1" data-ur="81.33,97.36,67.30,88.78,89.62,84.88,0.3">
               <td></td><td>DeepSeek-V4-Flash</td>
-              <td class="overall">82.41</td><td>97.49</td><td>68.71</td><td>90.05</td><td>89.85</td><td>86.44</td>
+              <td class="overall">82.45</td><td>97.38</td><td>68.79</td><td>90.09</td><td>90.03</td><td>86.56</td>
               <td class="inv inv-low">0.1</td>
             </tr>
-            <!-- LLaMA-4-Maverick-17B-128E -->
-            <tr data-en="75.47,91.98,63.27,80.11,81.64,80.66,<0.1" data-ur="75.83,92.38,63.25,81.30,79.59,80.81,<0.1">
-              <td></td><td>LLaMA-4-Maverick-17B-128E</td>
-              <td class="overall">75.47</td><td>91.98</td><td>63.27</td><td>80.11</td><td>81.64</td><td>80.66</td>
-              <td class="inv inv-low">&lt;0.1</td>
-            </tr>
-            <!-- Gemma-4-31B-IT -->
-            <tr data-en="76.38,93.33,63.62,81.70,83.69,79.49,<0.1" data-ur="76.39,93.86,63.25,82.06,84.10,78.39,<0.1">
+            <tr data-en="76.49,93.33,63.77,81.79,83.86,79.66,<0.1" data-ur="76.49,93.86,63.38,82.12,84.28,78.56,<0.1">
               <td></td><td>Gemma-4-31B-IT</td>
-              <td class="overall">76.38</td><td>93.33</td><td>63.62</td><td>81.70</td><td>83.69</td><td>79.49</td>
+              <td class="overall">76.49</td><td>93.33</td><td>63.77</td><td>81.79</td><td>83.86</td><td>79.66</td>
               <td class="inv inv-low">&lt;0.1</td>
             </tr>
-            <!-- Qwen3.6-27B -->
-            <tr data-en="69.22,90.46,55.95,73.19,74.77,69.60,0" data-ur="69.70,91.12,55.71,74.55,74.46,70.55,0">
-              <td></td><td>Qwen3.6-27B</td>
-              <td class="overall">69.22</td><td>90.46</td><td>55.95</td><td>73.19</td><td>74.77</td><td>69.60</td>
-              <td class="inv inv-low">0</td>
+            <tr data-en="75.59,91.96,63.43,80.20,81.81,80.84,<0.1" data-ur="75.93,92.24,63.41,81.38,79.75,80.98,<0.1">
+              <td></td><td>LLaMA-4-Maverick-17B-128E</td>
+              <td class="overall">75.59</td><td>91.96</td><td>63.43</td><td>80.20</td><td>81.81</td><td>80.84</td>
+              <td class="inv inv-low">&lt;0.1</td>
             </tr>
-            <!-- Qwen3.6-35B-A3B -->
-            <tr data-en="69.39,88.77,56.81,73.52,75.49,69.82,0" data-ur="75.46,96.32,58.12,84.43,84.50,77.99,0.4">
+            <tr data-en="69.50,88.77,56.96,73.60,75.64,69.97,0" data-ur="75.25,96.15,57.98,84.19,84.07,77.53,0.4">
               <td></td><td>Qwen3.6-35B-A3B</td>
-              <td class="overall">69.39</td><td>88.77</td><td>56.81</td><td>73.52</td><td>75.49</td><td>69.82</td>
+              <td class="overall">69.50</td><td>88.77</td><td>56.96</td><td>73.60</td><td>75.64</td><td>69.97</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- LLaMA-3.3-70B -->
-            <tr data-en="68.56,81.32,56.30,75.45,76.51,73.77,0" data-ur="67.00,78.39,56.10,73.43,71.28,71.65,<0.1">
-              <td></td><td>LLaMA-3.3-70B</td>
-              <td class="overall">68.56</td><td>81.32</td><td>56.30</td><td>75.45</td><td>76.51</td><td>73.77</td>
-              <td class="inv inv-low">0</td>
-            </tr>
-            <!-- LLaMA-4-Scout-17B-16E -->
-            <tr data-en="67.82,84.14,57.03,71.20,74.15,69.52,0" data-ur="68.20,85.59,56.55,72.49,72.62,69.01,<0.1">
-              <td></td><td>LLaMA-4-Scout-17B-16E</td>
-              <td class="overall">67.82</td><td>84.14</td><td>57.03</td><td>71.20</td><td>74.15</td><td>69.52</td>
-              <td class="inv inv-low">0</td>
-            </tr>
-            <!-- Gemma-4-26B-A4B-IT -->
-            <tr data-en="69.23,85.92,57.43,73.83,75.49,70.55,<0.1" data-ur="70.23,87.21,57.73,75.41,77.82,71.79,<0.1">
+            <tr data-en="69.34,85.92,57.58,73.92,75.64,70.70,<0.1" data-ur="70.32,87.19,57.87,75.46,77.90,71.95,<0.1">
               <td></td><td>Gemma-4-26B-A4B-IT</td>
-              <td class="overall">69.23</td><td>85.92</td><td>57.43</td><td>73.83</td><td>75.49</td><td>70.55</td>
+              <td class="overall">69.34</td><td>85.92</td><td>57.58</td><td>73.92</td><td>75.64</td><td>70.70</td>
               <td class="inv inv-low">&lt;0.1</td>
             </tr>
-
-            <!-- ────── Open-source ≤ 25B ────── -->
-            <tr class="group-row"><td colspan="9">Open-source Models — ≤ 25B Parameters</td></tr>
-            <!-- Ministral-3-8B -->
-            <tr data-en="54.77,67.81,45.27,58.99,59.59,54.43,0" data-ur="56.99,71.37,45.74,62.74,61.54,57.00,0">
-              <td></td><td>Ministral-3-8B</td>
-              <td class="overall">54.77</td><td>67.81</td><td>45.27</td><td>58.99</td><td>59.59</td><td>54.43</td>
+            <tr data-en="69.33,90.46,56.09,73.28,74.92,69.75,0" data-ur="69.81,91.12,55.86,74.63,74.61,70.70,0">
+              <td></td><td>Qwen3.6-27B</td>
+              <td class="overall">69.33</td><td>90.46</td><td>56.09</td><td>73.28</td><td>74.92</td><td>69.75</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Gemma-2-9B-IT -->
-            <tr data-en="55.28,67.08,47.21,58.40,60.00,54.58,0" data-ur="56.80,69.02,48.08,60.53,62.15,55.82,0">
+            <tr data-en="68.67,81.32,56.45,75.54,76.67,73.94,0" data-ur="67.10,78.39,56.24,73.51,71.43,71.81,<0.1">
+              <td></td><td>LLaMA-3.3-70B</td>
+              <td class="overall">68.67</td><td>81.32</td><td>56.45</td><td>75.54</td><td>76.67</td><td>73.94</td>
+              <td class="inv inv-low">0</td>
+            </tr>
+            <tr data-en="67.93,84.14,57.18,71.28,74.31,69.68,0" data-ur="68.28,85.39,56.69,72.57,72.76,69.16,<0.1">
+              <td></td><td>LLaMA-4-Scout-17B-16E</td>
+              <td class="overall">67.93</td><td>84.14</td><td>57.18</td><td>71.28</td><td>74.31</td><td>69.68</td>
+              <td class="inv inv-low">0</td>
+            </tr>
+            <tr class="group-row"><td colspan="9">Open-weight Models: ≤ 25B Parameters</td></tr>
+            <tr data-en="55.37,67.08,47.33,58.46,60.12,54.70,0" data-ur="56.89,69.02,48.21,60.60,62.28,55.95,0">
               <td></td><td>Gemma-2-9B-IT</td>
-              <td class="overall">55.28</td><td>67.08</td><td>47.21</td><td>58.40</td><td>60.00</td><td>54.58</td>
+              <td class="overall">55.37</td><td>67.08</td><td>47.33</td><td>58.46</td><td>60.12</td><td>54.70</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Qwen3-8B -->
-            <tr data-en="50.97,70.70,39.21,53.99,56.62,50.18,0" data-ur="48.97,74.37,30.87,56.54,57.48,49.38,0.5">
+            <tr data-en="54.85,67.81,45.38,59.05,59.71,54.55,0" data-ur="57.08,71.37,45.86,62.81,61.66,57.12,0">
+              <td></td><td>Ministral-3-8B</td>
+              <td class="overall">54.85</td><td>67.81</td><td>45.38</td><td>59.05</td><td>59.71</td><td>54.55</td>
+              <td class="inv inv-low">0</td>
+            </tr>
+            <tr data-en="51.05,70.70,39.31,54.05,56.73,50.29,0" data-ur="48.81,74.05,30.77,56.39,56.83,49.49,0.5">
               <td></td><td>Qwen3-8B</td>
-              <td class="overall">50.97</td><td>70.70</td><td>39.21</td><td>53.99</td><td>56.62</td><td>50.18</td>
+              <td class="overall">51.05</td><td>70.70</td><td>39.31</td><td>54.05</td><td>56.73</td><td>50.29</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Qwen3-4B-Instruct-2507 -->
-            <tr data-en="50.84,68.61,42.33,51.48,52.62,47.84,0" data-ur="51.70,68.75,43.00,53.30,53.23,47.69,0">
+            <tr data-en="50.92,68.61,42.44,51.54,52.72,47.94,0" data-ur="51.79,68.75,43.11,53.36,53.34,47.80,0">
               <td></td><td>Qwen3-4B-Instruct-2507</td>
-              <td class="overall">50.84</td><td>68.61</td><td>42.33</td><td>51.48</td><td>52.62</td><td>47.84</td>
+              <td class="overall">50.92</td><td>68.61</td><td>42.44</td><td>51.54</td><td>52.72</td><td>47.94</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Ministral-3-3B -->
-            <tr data-en="47.90,55.04,43.69,48.99,49.08,47.91,<0.1" data-ur="49.16,57.25,43.07,52.07,52.26,48.86,<0.1">
+            <tr data-en="47.97,55.04,43.80,49.04,49.13,48.02,<0.1" data-ur="49.24,57.25,43.17,52.13,52.31,48.97,<0.1">
               <td></td><td>Ministral-3-3B</td>
-              <td class="overall">47.90</td><td>55.04</td><td>43.69</td><td>48.99</td><td>49.08</td><td>47.91</td>
+              <td class="overall">47.97</td><td>55.04</td><td>43.80</td><td>49.04</td><td>49.13</td><td>48.02</td>
               <td class="inv inv-low">&lt;0.1</td>
             </tr>
-            <!-- Gemma-3-4B-IT -->
-            <tr data-en="43.93,49.97,37.87,47.68,47.79,45.57,0" data-ur="44.88,51.79,38.27,48.69,50.15,46.23,0">
+            <tr data-en="44.00,49.97,37.96,47.73,47.89,45.67,0" data-ur="44.95,51.79,38.37,48.75,50.26,46.33,0">
               <td></td><td>Gemma-3-4B-IT</td>
-              <td class="overall">43.93</td><td>49.97</td><td>37.87</td><td>47.68</td><td>47.79</td><td>45.57</td>
+              <td class="overall">44.00</td><td>49.97</td><td>37.96</td><td>47.73</td><td>47.89</td><td>45.67</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- LLaMA-3.1-8B -->
-            <tr data-en="43.30,46.96,36.38,49.66,48.51,44.54,0" data-ur="43.84,46.49,37.61,49.85,49.54,44.98,0">
+            <tr data-en="43.37,46.96,36.47,49.72,48.61,44.64,0" data-ur="43.91,46.49,37.71,49.91,49.64,45.08,0">
               <td></td><td>LLaMA-3.1-8B</td>
-              <td class="overall">43.30</td><td>46.96</td><td>36.38</td><td>49.66</td><td>48.51</td><td>44.54</td>
+              <td class="overall">43.37</td><td>46.96</td><td>36.47</td><td>49.72</td><td>48.61</td><td>44.64</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- LLaMA-3.2-3B -->
-            <tr data-en="32.98,37.12,26.78,38.06,36.00,35.60,0" data-ur="34.85,37.24,29.32,39.97,38.36,38.02,0">
-              <td></td><td>LLaMA-3.2-3B</td>
-              <td class="overall">32.98</td><td>37.12</td><td>26.78</td><td>38.06</td><td>36.00</td><td>35.60</td>
-              <td class="inv inv-low">0</td>
-            </tr>
-            <!-- Phi-4-mini -->
-            <tr data-en="33.85,37.07,28.85,38.10,40.41,32.67,<0.1" data-ur="34.15,37.08,28.70,38.97,38.67,35.85,<0.1">
+            <tr data-en="33.89,37.02,28.92,38.13,40.49,32.75,<0.1" data-ur="34.21,37.08,28.77,39.01,38.75,35.90,<0.1">
               <td></td><td>Phi-4-mini</td>
-              <td class="overall">33.85</td><td>37.07</td><td>28.85</td><td>38.10</td><td>40.41</td><td>32.67</td>
+              <td class="overall">33.89</td><td>37.02</td><td>28.92</td><td>38.13</td><td>40.49</td><td>32.75</td>
               <td class="inv inv-low">&lt;0.1</td>
             </tr>
-            <!-- Phi-3.5-mini -->
-            <tr data-en="28.03,33.76,22.89,30.90,32.21,28.28,0" data-ur="30.31,33.83,27.25,31.75,34.22,30.57,0.4">
-              <td></td><td>Phi-3.5-mini</td>
-              <td class="overall">28.03</td><td>33.76</td><td>22.89</td><td>30.90</td><td>32.21</td><td>28.28</td>
+            <tr data-en="33.03,37.12,26.85,38.11,36.07,35.68,0" data-ur="34.90,37.24,29.39,40.02,38.44,38.11,0">
+              <td></td><td>LLaMA-3.2-3B</td>
+              <td class="overall">33.03</td><td>37.12</td><td>26.85</td><td>38.11</td><td>36.07</td><td>35.68</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- BLOOMZ-7B -->
-            <tr data-en="29.73,27.75,27.81,33.56,31.83,28.11,11.2" data-ur="31.36,29.24,30.88,33.35,33.45,30.73,34.6">
-              <td></td><td>BLOOMZ-7B</td>
-              <td class="overall">29.73</td><td>27.75</td><td>27.81</td><td>33.56</td><td>31.83</td><td>28.11</td>
-              <td class="inv inv-high">11.2</td>
-            </tr>
-            <!-- BLOOMZ-3B -->
-            <tr data-en="30.68,27.89,30.25,33.26,32.34,28.39,6.5" data-ur="28.62,26.56,27.70,30.35,32.64,26.75,74.2">
-              <td></td><td>BLOOMZ-3B</td>
-              <td class="overall">30.68</td><td>27.89</td><td>30.25</td><td>33.26</td><td>32.34</td><td>28.39</td>
-              <td class="inv inv-mid">6.5</td>
-            </tr>
-            <!-- BLOOMZ-1.7B -->
-            <tr data-en="30.19,28.94,27.70,33.33,37.17,31.43,2.5" data-ur="30.57,28.74,28.76,33.84,32.60,27.51,24.8">
+            <tr data-en="29.48,27.52,27.14,33.16,35.15,30.25,2.5" data-ur="23.04,17.15,20.78,28.91,27.34,25.92,24.7">
               <td></td><td>BLOOMZ-1.7B</td>
-              <td class="overall">30.19</td><td>28.94</td><td>27.70</td><td>33.33</td><td>37.17</td><td>31.43</td>
+              <td class="overall">29.48</td><td>27.52</td><td>27.14</td><td>33.16</td><td>35.15</td><td>30.25</td>
               <td class="inv inv-mid">2.5</td>
             </tr>
-            <!-- BLOOMZ-1.1B -->
-            <tr data-en="25.52,23.52,27.21,24.39,26.06,25.63,0.5" data-ur="25.27,24.53,25.83,25.34,23.49,24.47,<0.1">
+            <tr data-en="28.72,27.44,26.89,32.15,29.09,27.97,6.5" data-ur="7.40,9.74,3.60,11.22,6.47,7.56,74.2">
+              <td></td><td>BLOOMZ-3B</td>
+              <td class="overall">28.72</td><td>27.44</td><td>26.89</td><td>32.15</td><td>29.09</td><td>27.97</td>
+              <td class="inv inv-mid">6.5</td>
+            </tr>
+            <tr data-en="28.07,33.76,22.95,30.93,32.27,28.34,0" data-ur="30.23,33.54,27.22,31.70,34.22,30.62,0.4">
+              <td></td><td>Phi-3.5-mini</td>
+              <td class="overall">28.07</td><td>33.76</td><td>22.95</td><td>30.93</td><td>32.27</td><td>28.34</td>
+              <td class="inv inv-low">0</td>
+            </tr>
+            <tr data-en="26.45,24.98,23.93,30.38,29.09,27.53,11.1" data-ur="20.55,22.75,17.75,22.73,20.04,22.54,34.5">
+              <td></td><td>BLOOMZ-7B</td>
+              <td class="overall">26.45</td><td>24.98</td><td>23.93</td><td>30.38</td><td>29.09</td><td>27.53</td>
+              <td class="inv inv-high">11.1</td>
+            </tr>
+            <tr data-en="25.43,23.51,27.01,24.39,26.00,25.55,0.5" data-ur="25.31,24.53,25.89,25.37,23.54,24.52,<0.1">
               <td></td><td>BLOOMZ-1.1B</td>
-              <td class="overall">25.52</td><td>23.52</td><td>27.21</td><td>24.39</td><td>26.06</td><td>25.63</td>
+              <td class="overall">25.43</td><td>23.51</td><td>27.01</td><td>24.39</td><td>26.00</td><td>25.55</td>
               <td class="inv inv-low">0.5</td>
             </tr>
-
-            <!-- ────── Proprietary ────── -->
             <tr class="group-row"><td colspan="9">Proprietary Models</td></tr>
-            <!-- Gemini-3.5-Flash -->
-            <tr data-en="90.20,97.75,84.98,92.15,92.10,91.43,0.1" data-ur="90.34,97.81,85.31,92.14,91.38,91.72,<0.1">
-              <td><span class="rank rank-1">1</span></td>
-              <td><strong>Gemini-3.5-Flash</strong></td>
-              <td class="overall best">90.20</td><td class="best">97.75</td><td class="best">84.98</td><td class="best">92.15</td><td class="best">92.10</td><td class="best">91.43</td>
+            <tr data-en="90.23,97.56,85.16,92.16,92.29,90.82,0.1" data-ur="90.45,97.75,85.49,92.25,91.57,91.85,<0.1">
+              <td><span class="rank rank-1">1</span></td><td>Gemini-3.5-Flash</td>
+              <td class="overall best">90.23</td><td class="best">97.56</td><td class="best">85.16</td><td class="best">92.16</td><td class="best">92.29</td><td class="best">90.82</td>
               <td class="inv inv-low">0.1</td>
             </tr>
-            <!-- Gemini-3.1-Flash-Lite -->
-            <tr data-en="84.56,96.85,74.20,90.01,90.26,86.08,<0.1" data-ur="84.68,97.09,74.38,90.10,90.36,85.57,<0.1">
+            <tr data-en="84.69,96.85,74.39,90.11,90.44,86.27,<0.1" data-ur="84.81,97.09,74.57,90.20,90.54,85.76,<0.1">
               <td><span class="rank rank-2">2</span></td><td>Gemini-3.1-Flash-Lite</td>
-              <td class="overall">84.56</td><td>96.85</td><td>74.20</td><td>90.01</td><td>90.26</td><td>86.08</td>
+              <td class="overall">84.69</td><td>96.85</td><td>74.39</td><td>90.11</td><td>90.44</td><td>86.27</td>
               <td class="inv inv-low">&lt;0.1</td>
             </tr>
-            <!-- Claude-Sonnet-4.6 -->
-            <tr data-en="82.91,96.34,72.69,87.36,87.18,86.01,0" data-ur="82.94,96.26,72.69,87.53,87.18,85.86,0">
+            <tr data-en="83.04,96.34,72.87,87.46,87.36,86.20,0" data-ur="83.07,96.26,72.87,87.62,87.36,86.05,0">
               <td><span class="rank rank-3">3</span></td><td>Claude-Sonnet-4.6</td>
-              <td class="overall">82.91</td><td>96.34</td><td>72.69</td><td>87.36</td><td>87.18</td><td>86.01</td>
+              <td class="overall">83.04</td><td>96.34</td><td>72.87</td><td>87.46</td><td>87.36</td><td>86.20</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- GPT-5.4 -->
-            <tr data-en="80.81,95.13,69.29,86.35,85.85,84.10,0" data-ur="84.53,97.40,74.82,89.37,87.08,83.74,0.4">
+            <tr data-en="80.94,95.13,69.47,86.44,86.02,84.29,0" data-ur="84.32,97.40,74.29,89.47,87.26,83.92,0.4">
               <td></td><td>GPT-5.4</td>
-              <td class="overall">80.81</td><td>95.13</td><td>69.29</td><td>86.35</td><td>85.85</td><td>84.10</td>
+              <td class="overall">80.94</td><td>95.13</td><td>69.47</td><td>86.44</td><td>86.02</td><td>84.29</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- GPT-5.4-mini -->
-            <tr data-en="73.43,88.34,62.82,77.52,79.08,75.24,0" data-ur="73.51,88.25,62.35,78.45,79.59,75.09,0">
+            <tr data-en="73.55,88.34,62.98,77.61,79.24,75.40,0" data-ur="73.63,88.25,62.51,78.54,79.75,75.26,0">
               <td></td><td>GPT-5.4-mini</td>
-              <td class="overall">73.43</td><td>88.34</td><td>62.82</td><td>77.52</td><td>79.08</td><td>75.24</td>
+              <td class="overall">73.55</td><td>88.34</td><td>62.98</td><td>77.61</td><td>79.24</td><td>75.40</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Claude-Haiku-4.5 -->
-            <tr data-en="71.40,90.49,58.57,75.86,75.90,74.14,0.1" data-ur="72.45,91.96,59.31,77.06,78.26,74.29,<0.1">
+            <tr data-en="71.44,90.44,58.67,75.80,76.05,74.30,0.1" data-ur="72.52,91.92,59.42,77.06,78.42,74.45,<0.1">
               <td></td><td>Claude-Haiku-4.5</td>
-              <td class="overall">71.40</td><td>90.49</td><td>58.57</td><td>75.86</td><td>75.90</td><td>74.14</td>
+              <td class="overall">71.44</td><td>90.44</td><td>58.67</td><td>75.80</td><td>76.05</td><td>74.30</td>
               <td class="inv inv-low">0.1</td>
             </tr>
-
-            <!-- ────── Urdu Models ────── -->
-            <tr class="group-row"><td colspan="9">Urdu-targeted Models</td></tr>
-            <!-- Qalb-1.0-8B -->
-            <tr data-en="34.77,38.18,29.99,37.68,40.31,39.56,0" data-ur="35.52,36.26,32.72,37.78,39.34,42.55,11.3">
+            <tr class="group-row"><td colspan="9">Urdu Models</td></tr>
+            <tr data-en="34.82,38.18,30.07,37.72,40.39,39.65,0" data-ur="31.54,30.59,31.39,31.12,35.46,36.05,11.3">
               <td></td><td>Qalb-1.0-8B</td>
-              <td class="overall">34.77</td><td>38.18</td><td>29.99</td><td>37.68</td><td>40.31</td><td>39.56</td>
+              <td class="overall">34.82</td><td>38.18</td><td>30.07</td><td>37.72</td><td>40.39</td><td>39.65</td>
               <td class="inv inv-low">0</td>
             </tr>
-            <!-- Alif-1.0-8B -->
-            <tr data-en="34.72,41.09,25.74,41.40,39.87,41.04,0.6" data-ur="32.68,33.27,29.00,36.26,37.67,42.93,12.6">
+            <tr data-en="34.55,40.62,25.75,41.11,39.26,41.04,0.6" data-ur="28.62,29.04,27.98,28.76,30.94,29.66,12.6">
               <td></td><td>Alif-1.0-8B</td>
-              <td class="overall">34.72</td><td>41.09</td><td>25.74</td><td>41.40</td><td>39.87</td><td>41.04</td>
+              <td class="overall">34.55</td><td>40.62</td><td>25.75</td><td>41.11</td><td>39.26</td><td>41.04</td>
               <td class="inv inv-low">0.6</td>
             </tr>
           </tbody>
@@ -285,8 +248,8 @@
 
       <p class="note">
         <strong>H</strong> = Humanities; <strong>SS</strong> = Social Sciences; <strong>P</strong> = Profession; <strong>O</strong> = Other (General Knowledge).
-        Boxed/bold values mark the best overall score per column. <strong>Inv%</strong>: percentage of unparsable or malformed outputs (lower is better).
-        Use the toggle above to switch between English and Urdu prompt scores — domain columns update accordingly.
+        Bold values mark the best score per column (English prompt). <strong>Inv%</strong>: percentage of unparsable or malformed outputs (lower is better).
+        Use the toggle above to switch between English and Urdu prompt scores. All accuracies count unparsable outputs as wrong, over all 26,389 items.
       </p>
     </div>
   </section>
@@ -294,9 +257,9 @@
   <!-- ══════════════════════ STEM vs HUMANITIES ANALYSIS ══════════════════════ -->
   <section class="section py-4">
     <div class="card p-4">
-      <h2 class="text-lg font-semibold mb-3">STEM–Humanities Gap (Urdu Prompt, sorted by STEM accuracy)</h2>
+      <h2 class="text-lg font-semibold mb-3">STEM-Humanities Gap (Urdu Prompt, sorted by STEM accuracy)</h2>
       <div class="overflow-x-auto">
-        <table>
+        <table id="gap-table">
           <thead>
             <tr>
               <th class="text-left">Model</th>
@@ -306,53 +269,53 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Gemini-3.5-Flash</td><td class="best">97.81</td><td>85.31</td><td class="text-orange-600 font-semibold">12.50</td></tr>
-            <tr><td>DeepSeek-V4-Flash</td><td>97.57</td><td>67.32</td><td class="text-red-600 font-semibold">30.25</td></tr>
-            <tr><td>GPT-5.4</td><td>97.40</td><td>74.82</td><td class="text-red-600 font-semibold">22.58</td></tr>
-            <tr><td>Gemini-3.1-Flash-Lite</td><td>97.09</td><td>74.38</td><td class="text-red-600 font-semibold">22.71</td></tr>
-            <tr><td>Qwen3.6-35B-A3B</td><td>96.32</td><td>58.12</td><td class="text-red-700 font-bold">38.20</td></tr>
-            <tr><td>Claude-Sonnet-4.6</td><td>96.26</td><td>72.69</td><td class="text-red-600 font-semibold">23.57</td></tr>
-            <tr><td>Gemma-4-31B-IT</td><td>93.86</td><td>63.25</td><td class="text-red-600 font-semibold">30.61</td></tr>
-            <tr><td>LLaMA-4-Maverick-17B</td><td>92.38</td><td>63.25</td><td class="text-red-600 font-semibold">29.13</td></tr>
-            <tr><td>Claude-Haiku-4.5</td><td>91.96</td><td>59.31</td><td class="text-red-600 font-semibold">32.65</td></tr>
-            <tr><td>Qwen3.6-27B</td><td>91.12</td><td>55.71</td><td class="text-red-700 font-bold">35.41</td></tr>
-            <tr><td>GPT-5.4-mini</td><td>88.25</td><td>62.35</td><td class="text-red-600 font-semibold">25.90</td></tr>
-            <tr><td>Gemma-4-26B-A4B-IT</td><td>87.21</td><td>57.73</td><td class="text-red-600 font-semibold">29.48</td></tr>
-            <tr><td>LLaMA-4-Scout-17B</td><td>85.59</td><td>56.55</td><td class="text-red-600 font-semibold">29.04</td></tr>
-            <tr><td>LLaMA-3.3-70B</td><td>78.39</td><td>56.10</td><td class="text-orange-600 font-semibold">22.29</td></tr>
-            <tr><td>Qwen3-8B</td><td>74.37</td><td>30.87</td><td class="text-red-700 font-bold">43.50</td></tr>
-            <tr><td>Ministral-3-8B</td><td>71.37</td><td>45.74</td><td class="text-orange-600 font-semibold">25.63</td></tr>
-            <tr><td>Gemma-2-9B-IT</td><td>69.02</td><td>48.08</td><td class="text-orange-600 font-semibold">20.94</td></tr>
-            <tr><td>Qwen3-4B-Instruct</td><td>68.75</td><td>43.00</td><td class="text-orange-600 font-semibold">25.75</td></tr>
-            <tr><td>Ministral-3-3B</td><td>57.25</td><td>43.07</td><td class="text-yellow-600">14.18</td></tr>
-            <tr><td>Gemma-3-4B-IT</td><td>51.79</td><td>38.27</td><td class="text-yellow-600">13.52</td></tr>
-            <tr><td>LLaMA-3.1-8B</td><td>46.49</td><td>37.61</td><td class="text-yellow-600">8.88</td></tr>
-            <tr><td>LLaMA-3.2-3B</td><td>37.24</td><td>29.32</td><td class="text-yellow-600">7.92</td></tr>
-            <tr><td>Phi-4-mini</td><td>37.08</td><td>28.70</td><td class="text-yellow-600">8.38</td></tr>
-            <tr><td>Qalb-1.0-8B</td><td>36.26</td><td>32.72</td><td class="text-gray-500">3.54</td></tr>
-            <tr><td>Phi-3.5-mini</td><td>33.83</td><td>27.25</td><td class="text-yellow-600">6.58</td></tr>
-            <tr><td>Alif-1.0-8B</td><td>33.27</td><td>29.00</td><td class="text-gray-500">4.27</td></tr>
-            <tr><td>BLOOMZ-7B</td><td>29.24</td><td>30.88</td><td class="text-gray-500">−1.64</td></tr>
-            <tr><td>BLOOMZ-1.7B</td><td>28.74</td><td>28.76</td><td class="text-gray-500">−0.02</td></tr>
-            <tr><td>BLOOMZ-3B</td><td>26.56</td><td>27.70</td><td class="text-gray-500">−1.14</td></tr>
-            <tr><td>BLOOMZ-1.1B</td><td>24.53</td><td>25.83</td><td class="text-gray-500">−1.30</td></tr>
+            <tr><td>Gemini-3.5-Flash</td><td class="best">97.75</td><td>85.49</td><td class="text-orange-600 font-semibold">12.26</td></tr>
+            <tr><td>GPT-5.4</td><td>97.40</td><td>74.29</td><td class="text-red-600 font-semibold">23.11</td></tr>
+            <tr><td>DeepSeek-V4-Flash</td><td>97.36</td><td>67.30</td><td class="text-red-600 font-semibold">30.06</td></tr>
+            <tr><td>Gemini-3.1-Flash-Lite</td><td>97.09</td><td>74.57</td><td class="text-red-600 font-semibold">22.52</td></tr>
+            <tr><td>Claude-Sonnet-4.6</td><td>96.26</td><td>72.87</td><td class="text-red-600 font-semibold">23.39</td></tr>
+            <tr><td>Qwen3.6-35B-A3B</td><td>96.15</td><td>57.98</td><td class="text-red-700 font-bold">38.17</td></tr>
+            <tr><td>Gemma-4-31B-IT</td><td>93.86</td><td>63.38</td><td class="text-red-600 font-semibold">30.48</td></tr>
+            <tr><td>LLaMA-4-Maverick-17B-128E</td><td>92.24</td><td>63.41</td><td class="text-red-600 font-semibold">28.83</td></tr>
+            <tr><td>Claude-Haiku-4.5</td><td>91.92</td><td>59.42</td><td class="text-red-600 font-semibold">32.50</td></tr>
+            <tr><td>Qwen3.6-27B</td><td>91.12</td><td>55.86</td><td class="text-red-700 font-bold">35.26</td></tr>
+            <tr><td>GPT-5.4-mini</td><td>88.25</td><td>62.51</td><td class="text-red-600 font-semibold">25.74</td></tr>
+            <tr><td>Gemma-4-26B-A4B-IT</td><td>87.19</td><td>57.87</td><td class="text-red-600 font-semibold">29.32</td></tr>
+            <tr><td>LLaMA-4-Scout-17B-16E</td><td>85.39</td><td>56.69</td><td class="text-red-600 font-semibold">28.70</td></tr>
+            <tr><td>LLaMA-3.3-70B</td><td>78.39</td><td>56.24</td><td class="text-red-600 font-semibold">22.15</td></tr>
+            <tr><td>Qwen3-8B</td><td>74.05</td><td>30.77</td><td class="text-red-700 font-bold">43.28</td></tr>
+            <tr><td>Ministral-3-8B</td><td>71.37</td><td>45.86</td><td class="text-red-600 font-semibold">25.51</td></tr>
+            <tr><td>Gemma-2-9B-IT</td><td>69.02</td><td>48.21</td><td class="text-red-600 font-semibold">20.81</td></tr>
+            <tr><td>Qwen3-4B-Instruct-2507</td><td>68.75</td><td>43.11</td><td class="text-red-600 font-semibold">25.64</td></tr>
+            <tr><td>Ministral-3-3B</td><td>57.25</td><td>43.17</td><td class="text-orange-600 font-semibold">14.08</td></tr>
+            <tr><td>Gemma-3-4B-IT</td><td>51.79</td><td>38.37</td><td class="text-orange-600 font-semibold">13.42</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>46.49</td><td>37.71</td><td class="text-yellow-600">8.78</td></tr>
+            <tr><td>LLaMA-3.2-3B</td><td>37.24</td><td>29.39</td><td class="text-yellow-600">7.85</td></tr>
+            <tr><td>Phi-4-mini</td><td>37.08</td><td>28.77</td><td class="text-yellow-600">8.31</td></tr>
+            <tr><td>Phi-3.5-mini</td><td>33.54</td><td>27.22</td><td class="text-yellow-600">6.32</td></tr>
+            <tr><td>Qalb-1.0-8B</td><td>30.59</td><td>31.39</td><td class="text-gray-500">−0.80</td></tr>
+            <tr><td>Alif-1.0-8B</td><td>29.04</td><td>27.98</td><td class="text-gray-500">1.06</td></tr>
+            <tr><td>BLOOMZ-1.1B</td><td>24.53</td><td>25.89</td><td class="text-gray-500">−1.36</td></tr>
+            <tr><td>BLOOMZ-7B</td><td>22.75</td><td>17.75</td><td class="text-yellow-600">5.00</td></tr>
+            <tr><td>BLOOMZ-1.7B</td><td>17.15</td><td>20.78</td><td class="text-gray-500">−3.63</td></tr>
+            <tr><td>BLOOMZ-3B</td><td>9.74</td><td>3.60</td><td class="text-yellow-600">6.14</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Sorted by STEM accuracy (Urdu prompt). Negative gaps for BLOOMZ indicate near-random performance on both domains. Urdu-targeted models (Qalb, Alif) show small gaps due to low overall ability rather than STEM strength.</p>
+      <p class="note">Sorted by STEM accuracy (Urdu prompt). Negative gaps for BLOOMZ indicate near-random performance on both domains. Small gaps for Qalb and Alif reflect their comparatively low STEM accuracy.</p>
     </div>
   </section>
 
   <!-- ══════════════════════ FEW-SHOT ══════════════════════ -->
   <section class="section py-4">
     <div class="card p-4">
-      <h2 class="text-lg font-semibold mb-1">Few-Shot Evaluation — Accuracy (%) ↑</h2>
-      <p class="text-sm text-gray-500 mb-3">4 open-source models evaluated at 0-, 1-, 3-, and 5-shot with 200 held-out demonstrations. Deltas are relative to the 0-shot baseline of the same model under the same prompt.</p>
+      <h2 class="text-lg font-semibold mb-1">Few-Shot Evaluation: Accuracy (%) ↑</h2>
+      <p class="text-sm text-gray-500 mb-3">Accuracy (%) at 0-, 1-, 3-, and 5-shot under English and Urdu prompts. All settings use the same 26,259 items after excluding 130 held-out demonstrations. Zero-shot values differ by at most 0.08 points from the zero-shot table, which uses all 26,389 items. Deltas are relative to zero-shot. Means cover the four models.</p>
 
       <!-- English prompt few-shot -->
       <h3 class="font-semibold text-sm text-gray-700 mt-4 mb-2">English Prompt</h3>
       <div class="overflow-x-auto">
-        <table>
+        <table id="fewshot-en">
           <thead>
             <tr>
               <th class="text-left">Model</th>
@@ -365,38 +328,38 @@
           <tbody>
             <tr>
               <td>LLaMA-3.1-8B</td>
-              <td>43.30</td>
-              <td>44.93 <span class="text-green-600 text-xs">(+1.63)</span></td>
-              <td>46.09 <span class="text-green-600 text-xs">(+2.79)</span></td>
-              <td>46.59 <span class="text-green-600 text-xs">(+3.29)</span></td>
+              <td>43.35</td>
+              <td>45.00 <span class="text-green-600 text-xs">(+1.66)</span></td>
+              <td>46.16 <span class="text-green-600 text-xs">(+2.81)</span></td>
+              <td>46.66 <span class="text-green-600 text-xs">(+3.32)</span></td>
             </tr>
             <tr>
               <td>Gemma-3-4B-IT</td>
-              <td>43.93</td>
-              <td>45.91 <span class="text-green-600 text-xs">(+1.98)</span></td>
-              <td>46.07 <span class="text-green-600 text-xs">(+2.14)</span></td>
-              <td>46.27 <span class="text-green-600 text-xs">(+2.34)</span></td>
+              <td>43.98</td>
+              <td>45.97 <span class="text-green-600 text-xs">(+1.99)</span></td>
+              <td>46.13 <span class="text-green-600 text-xs">(+2.14)</span></td>
+              <td>46.31 <span class="text-green-600 text-xs">(+2.33)</span></td>
             </tr>
             <tr>
               <td>Qwen3-8B</td>
-              <td>50.97</td>
-              <td>50.23 <span class="text-red-500 text-xs">(−0.74)</span></td>
-              <td>52.27 <span class="text-green-600 text-xs">(+1.30)</span></td>
-              <td>53.21 <span class="text-green-600 text-xs">(+2.24)</span></td>
+              <td>51.02</td>
+              <td>50.30 <span class="text-red-500 text-xs">(−0.72)</span></td>
+              <td>52.33 <span class="text-green-600 text-xs">(+1.31)</span></td>
+              <td>53.27 <span class="text-green-600 text-xs">(+2.25)</span></td>
             </tr>
             <tr>
               <td>Qwen3-4B-Instruct-2507</td>
-              <td>50.84</td>
-              <td>52.56 <span class="text-green-600 text-xs">(+1.72)</span></td>
-              <td>53.40 <span class="text-green-600 text-xs">(+2.56)</span></td>
-              <td>53.65 <span class="text-green-600 text-xs">(+2.81)</span></td>
+              <td>50.92</td>
+              <td>52.64 <span class="text-green-600 text-xs">(+1.71)</span></td>
+              <td>53.49 <span class="text-green-600 text-xs">(+2.57)</span></td>
+              <td>53.72 <span class="text-green-600 text-xs">(+2.80)</span></td>
             </tr>
             <tr class="bg-gray-50 font-semibold">
               <td>Mean</td>
-              <td>47.26</td>
-              <td>48.41 <span class="text-green-600 text-xs">(+1.15)</span></td>
-              <td>49.46 <span class="text-green-600 text-xs">(+2.20)</span></td>
-              <td>49.93 <span class="text-green-600 text-xs">(+2.67)</span></td>
+              <td>47.32</td>
+              <td>48.48 <span class="text-green-600 text-xs">(+1.16)</span></td>
+              <td>49.53 <span class="text-green-600 text-xs">(+2.21)</span></td>
+              <td>49.99 <span class="text-green-600 text-xs">(+2.67)</span></td>
             </tr>
           </tbody>
         </table>
@@ -405,7 +368,7 @@
       <!-- Urdu prompt few-shot -->
       <h3 class="font-semibold text-sm text-gray-700 mt-6 mb-2">Urdu Prompt</h3>
       <div class="overflow-x-auto">
-        <table>
+        <table id="fewshot-ur">
           <thead>
             <tr>
               <th class="text-left">Model</th>
@@ -418,43 +381,43 @@
           <tbody>
             <tr>
               <td>LLaMA-3.1-8B</td>
-              <td>43.84</td>
-              <td>45.08 <span class="text-green-600 text-xs">(+1.24)</span></td>
-              <td>46.32 <span class="text-green-600 text-xs">(+2.48)</span></td>
-              <td>46.10 <span class="text-green-600 text-xs">(+2.26)</span></td>
+              <td>43.89</td>
+              <td>45.15 <span class="text-green-600 text-xs">(+1.25)</span></td>
+              <td>46.38 <span class="text-green-600 text-xs">(+2.49)</span></td>
+              <td>46.17 <span class="text-green-600 text-xs">(+2.28)</span></td>
             </tr>
             <tr>
               <td>Gemma-3-4B-IT</td>
-              <td>44.88</td>
-              <td>46.40 <span class="text-green-600 text-xs">(+1.52)</span></td>
-              <td>46.36 <span class="text-green-600 text-xs">(+1.48)</span></td>
-              <td>45.99 <span class="text-green-600 text-xs">(+1.11)</span></td>
+              <td>44.91</td>
+              <td>46.45 <span class="text-green-600 text-xs">(+1.54)</span></td>
+              <td>46.40 <span class="text-green-600 text-xs">(+1.49)</span></td>
+              <td>46.04 <span class="text-green-600 text-xs">(+1.13)</span></td>
             </tr>
             <tr>
               <td>Qwen3-8B</td>
-              <td>48.97</td>
-              <td>51.86 <span class="text-green-600 text-xs">(+2.89)</span></td>
-              <td>53.24 <span class="text-green-600 text-xs">(+4.27)</span></td>
-              <td>53.49 <span class="text-green-600 text-xs">(+4.52)</span></td>
+              <td>48.73</td>
+              <td>51.91 <span class="text-green-600 text-xs">(+3.19)</span></td>
+              <td>53.31 <span class="text-green-600 text-xs">(+4.58)</span></td>
+              <td>53.56 <span class="text-green-600 text-xs">(+4.83)</span></td>
             </tr>
             <tr>
               <td>Qwen3-4B-Instruct-2507</td>
-              <td>51.70</td>
-              <td>52.06 <span class="text-green-600 text-xs">(+0.36)</span></td>
-              <td>52.89 <span class="text-green-600 text-xs">(+1.19)</span></td>
-              <td>52.94 <span class="text-green-600 text-xs">(+1.24)</span></td>
+              <td>51.80</td>
+              <td>52.14 <span class="text-green-600 text-xs">(+0.34)</span></td>
+              <td>52.97 <span class="text-green-600 text-xs">(+1.17)</span></td>
+              <td>53.00 <span class="text-green-600 text-xs">(+1.20)</span></td>
             </tr>
             <tr class="bg-gray-50 font-semibold">
               <td>Mean</td>
-              <td>47.35</td>
-              <td>48.85 <span class="text-green-600 text-xs">(+1.50)</span></td>
-              <td>49.70 <span class="text-green-600 text-xs">(+2.35)</span></td>
-              <td>49.63 <span class="text-green-600 text-xs">(+2.28)</span></td>
+              <td>47.33</td>
+              <td>48.91 <span class="text-green-600 text-xs">(+1.58)</span></td>
+              <td>49.77 <span class="text-green-600 text-xs">(+2.43)</span></td>
+              <td>49.69 <span class="text-green-600 text-xs">(+2.36)</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="note">23 of 24 few-shot configurations outperform their zero-shot baseline. Qwen3-8B under Urdu prompt shows the largest gain (+4.52 at 5-shot). Despite gains, all models remain far below the ≥25B open-source tier.</p>
+      <p class="note">Few-shot prompting improves 23 of 24 configurations. Qwen3-8B shows the largest gain, rising from 48.73% to 53.56% under the Urdu prompt. Few-shot prompting does not close the gap with larger models.</p>
     </div>
   </section>
 
@@ -463,17 +426,16 @@
     <div class="card p-4">
       <h2 class="text-lg font-semibold mb-1">MCQ Distribution across Pakistani Examination Levels</h2>
       <p class="text-sm text-gray-600 mb-4 leading-6">
-        UrduMMLU covers four curriculum levels of the Pakistani secondary school system: SSC-I (Grade 9), SSC-II (Grade 10), HSSC-I (Grade 11), and HSSC-II (Grade 12). The stacked bars below show both absolute MCQ counts (left) and within-level domain share (right). SSC-I is the largest level with 11,601 items, where Humanities accounts for 54% — reflecting the heavy literature and language focus in early secondary curricula. As students progress to HSSC, they specialize into science, commerce, or humanities tracks: Social Sciences grows from 11% at SSC-I to 71% at HSSC-II, while Humanities contracts from 54% to 19%. STEM peaks at SSC-II (32%) before students who continue in arts tracks shift out of science subjects.
+        UrduMMLU covers four curriculum levels of the Pakistani secondary school system: SSC-I (Grade 9), SSC-II (Grade 10), HSSC-I (Grade 11), and HSSC-II (Grade 12). The stacked bars below show both absolute MCQ counts (left) and within-level domain share (right).
       </p>
       <div class="mx-auto max-w-5xl">
-        <div id="levels-wrap" style="position:relative;overflow:hidden;border-radius:1rem;border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(0,0,0,.05);">
-          <iframe id="levels-frame" src="./assets/levels_stacked.html" scrolling="no" loading="lazy"
+        <div id="levels-wrap" style="position:relative;overflow:hidden;">
+          <iframe data-crop="27 0 922 490" id="levels-frame" src="./assets/levels_stacked.html" scrolling="no" loading="lazy"
             style="width:960px;height:520px;border:none;display:block;transform-origin:0 0;background:transparent;"></iframe>
         </div>
-        <script>(function(){var W=960,H=520;function r(){var w=document.getElementById("levels-wrap"),f=document.getElementById("levels-frame");if(!w||!f)return;var sc=w.clientWidth/W;f.style.transform="scale("+sc+")";w.style.height=Math.round(H*sc)+"px";}r();window.addEventListener("resize",r);var fr=document.getElementById("levels-frame");if(fr)fr.addEventListener("load",r);})();</script>
       </div>
       <p class="note text-center mt-3">
-        <strong>Figure 8.</strong> Distribution of UrduMMLU items across four Pakistani examination levels, grouped by domain. <em>Left:</em> absolute MCQ counts per level. <em>Right:</em> within-level domain share (%). Humanities dominates SSC levels; Social Sciences becomes the majority domain at HSSC-I and HSSC-II as students specialise. This curriculum structure — not a collection artefact — drives the level distribution seen in the benchmark.
+        Distribution of UrduMMLU items across Pakistani examination levels by domain. <em>Left:</em> absolute item counts per level. <em>Right:</em> within-level domain distribution. Humanities dominates SSC levels, Social Sciences dominates HSSC levels, and STEM is concentrated at SSC levels.
       </p>
     </div>
   </section>
@@ -482,8 +444,8 @@
   <footer class="section py-10 text-center text-sm text-gray-500">
     <div class="flex items-center justify-center gap-4 flex-wrap">
       <a class="btn" href="./index.html">← Back to Paper</a>
-      <a class="underline" href="https://github.com/MBZUAI-NLP/UrduMMLU" target="_blank">GitHub</a>
-      <a class="underline" href="https://huggingface.co/datasets/MBZUAI-NLP/UrduMMLU" target="_blank">Dataset</a>
+      <a class="underline" href="https://github.com/mbzuai-nlp/UrduMMLU" target="_blank">GitHub</a>
+      <a class="underline" href="https://huggingface.co/datasets/MBZUAI/UrduMMLU" target="_blank">Dataset</a>
     </div>
     <p class="mt-3">&copy; <span id="year"></span> The Authors. MBZUAI.</p>
   </footer>
@@ -561,6 +523,22 @@
         });
       });
     });
+  </script>
+
+  <script>
+    // Crop each chart iframe to its drawn content (data-crop = "x y w h" in the
+    // chart's native pixels) and scale it to the width of its frame.
+    function fitFigures() {
+      document.querySelectorAll('iframe[data-crop]').forEach(function (f) {
+        var c = f.dataset.crop.split(' ').map(Number), wrap = f.parentElement;
+        var sc = wrap.clientWidth / c[2];
+        f.style.transform = 'scale(' + sc + ') translate(' + (-c[0]) + 'px,' + (-c[1]) + 'px)';
+        wrap.style.height = Math.round(c[3] * sc) + 'px';
+      });
+    }
+    fitFigures();
+    window.addEventListener('resize', fitFigures);
+    window.addEventListener('load', fitFigures);
   </script>
 </body>
 </html>

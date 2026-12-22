@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>UrduMMLU — Subdomain Distribution</title>
+  <title>UrduMMLU: Subdomain Distribution</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -152,43 +152,43 @@
 <body>
   <div id="hd">
     <h2>Subdomain Distribution</h2>
-    <span class="total">26,431 MCQs across 26 subjects</span>
+    <span class="total">26,389 MCQs across 26 subjects</span>
   </div>
   <div id="legend"></div>
   <div id="rows"></div>
   <div id="tip"></div>
 
   <script>
-    const TOTAL = 26431;
+    const TOTAL = 26389;
 
     /* Data sorted globally by count (largest → smallest) */
     const DATA = [
-      { domain: "Humanities",      name: "Urdu Literature",                  n: 5859 },
-      { domain: "Humanities",      name: "Urdu Language",                    n: 2522 },
-      { domain: "Social Sciences", name: "Pakistan Studies",                 n: 1895 },
-      { domain: "Humanities",      name: "Islamic Studies",                  n: 1497 },
-      { domain: "Other",           name: "General Knowledge",                n: 1365 },
-      { domain: "STEM",            name: "Chemistry",                        n: 936  },
-      { domain: "STEM",            name: "Biology",                          n: 931  },
-      { domain: "STEM",            name: "General Science",                  n: 926  },
-      { domain: "Social Sciences", name: "Economics",                        n: 907  },
-      { domain: "STEM",            name: "Mathematics",                      n: 876  },
-      { domain: "Social Sciences", name: "Education",                        n: 836  },
-      { domain: "STEM",            name: "Computer Science",                 n: 823  },
-      { domain: "Social Sciences", name: "Sociology",                        n: 778  },
-      { domain: "Humanities",      name: "Urdu Grammar",                     n: 756  },
-      { domain: "Social Sciences", name: "Health & Physical Education",      n: 742  },
-      { domain: "Social Sciences", name: "Civics",                           n: 675  },
-      { domain: "Social Sciences", name: "Geography",                        n: 630  },
-      { domain: "STEM",            name: "Physics",                          n: 621  },
-      { domain: "Profession",      name: "Professional Development",         n: 514  },
-      { domain: "Profession",      name: "Professional Studies",             n: 461  },
-      { domain: "Social Sciences", name: "Psychology",                       n: 460  },
-      { domain: "Social Sciences", name: "Current & International Affairs",  n: 437  },
-      { domain: "Social Sciences", name: "Commerce",                         n: 423  },
-      { domain: "Humanities",      name: "Ethics",                           n: 228  },
-      { domain: "Social Sciences", name: "Psychometrics",                    n: 185  },
-      { domain: "Humanities",      name: "Fine Arts",                        n: 148  },
+    { domain: "Humanities", name: "Urdu Literature", n: 5859 },
+    { domain: "Humanities", name: "Urdu Language", n: 2507 },
+    { domain: "Social Sciences", name: "Pakistan Studies", n: 1886 },
+    { domain: "Humanities", name: "Islamic Studies", n: 1485 },
+    { domain: "Other", name: "General Knowledge", n: 1362 },
+    { domain: "STEM", name: "Chemistry", n: 936 },
+    { domain: "STEM", name: "Biology", n: 931 },
+    { domain: "STEM", name: "General Science", n: 926 },
+    { domain: "Social Sciences", name: "Economics", n: 907 },
+    { domain: "STEM", name: "Mathematics", n: 876 },
+    { domain: "Social Sciences", name: "Education", n: 836 },
+    { domain: "STEM", name: "Computer Science", n: 823 },
+    { domain: "Social Sciences", name: "Sociology", n: 778 },
+    { domain: "Humanities", name: "Urdu Grammar", n: 755 },
+    { domain: "Social Sciences", name: "Health & Physical Education", n: 742 },
+    { domain: "Social Sciences", name: "Civics", n: 675 },
+    { domain: "Social Sciences", name: "Geography", n: 630 },
+    { domain: "STEM", name: "Physics", n: 621 },
+    { domain: "Profession", name: "Professional Development", n: 514 },
+    { domain: "Social Sciences", name: "Psychology", n: 460 },
+    { domain: "Profession", name: "Professional Studies", n: 459 },
+    { domain: "Social Sciences", name: "Current & International Affairs", n: 437 },
+    { domain: "Social Sciences", name: "Commerce", n: 423 },
+    { domain: "Humanities", name: "Ethics", n: 228 },
+    { domain: "Social Sciences", name: "Psychometrics", n: 185 },
+    { domain: "Humanities", name: "Fine Arts", n: 148 },
     ];
 
     /* Same palette as the sunburst */

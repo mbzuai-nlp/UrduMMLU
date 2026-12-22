@@ -20,10 +20,10 @@ function moveTip(e){tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY-
 function hideTip(){tip.style.display="none";}
 
 const LEVELS=[
-  {level:"SSC-I",   total:11601,H:6276, SS:1266,STEM:2942,O:683, P:434},
-  {level:"SSC-II",  total:6838, H:2953, SS:1222,STEM:2155,O:274, P:234},
-  {level:"HSSC-I",  total:3867, H:993,  SS:2549,STEM:232, O:58,  P:35},
-  {level:"HSSC-II", total:4125, H:788,  SS:2931,STEM:280, O:81,  P:45},
+  {level:"SSC-I", total:11581, H:6265, SS:1261, STEM:2942, O:681, P:432},
+  {level:"SSC-II", total:6828, H:2945, SS:1220, STEM:2155, O:165, P:343},
+  {level:"HSSC-I", total:3863, H:989, SS:2549, STEM:13, O:210, P:102},
+  {level:"HSSC-II", total:4117, H:783, SS:2929, STEM:3, O:306, P:96},
 ];
 const DOMAINS=[
   {key:"H",   label:"Humanities",      col:PALETTE["Humanities"]},
@@ -35,7 +35,7 @@ const DOMAINS=[
 const svg=document.getElementById("c");
 const W=960,H=520,ML=65,MR=140,MT=50,MB=65,LGAP=30;
 const PW=(W-ML-MR-LGAP)/2,CH=H-MT-MB;
-const maxTotal=11601;
+const maxTotal=11581;
 const GSPACE=PW/4;
 const BW=GSPACE*0.55;
 
@@ -59,7 +59,7 @@ LEVELS.forEach(function(d,i){
     sy-=bh;
     const r=s("rect",{x:bx,y:sy,width:BW,height:bh,fill:shade(dom.col,0.3),stroke:darken(dom.col,0.12),"stroke-width":1});
     if(bh>14){const vl=s("text",{x:bx+BW/2,y:sy+bh/2+4,"text-anchor":"middle","font-size":10,"font-weight":600,fill:darken(dom.col,0.38)});vl.textContent=v.toLocaleString();svg.appendChild(vl);}
-    r.addEventListener("mouseenter",function(e){showTip("<b>"+d.level+"</b> — "+dom.label+"<br/>MCQs: <b>"+v.toLocaleString()+"</b> ("+Math.round(v/d.total*100)+"%)",e);});
+    r.addEventListener("mouseenter",function(e){showTip("<b>"+d.level+"</b>, "+dom.label+"<br/>MCQs: <b>"+v.toLocaleString()+"</b> ("+Math.round(v/d.total*100)+"%)",e);});
     r.addEventListener("mousemove",moveTip);r.addEventListener("mouseleave",hideTip);
     svg.appendChild(r);
   });
@@ -83,7 +83,7 @@ LEVELS.forEach(function(d,i){
     sy-=bh;
     const r=s("rect",{x:bx,y:sy,width:BW,height:bh,fill:shade(dom.col,0.3),stroke:darken(dom.col,0.12),"stroke-width":1});
     if(bh>14){const vl=s("text",{x:bx+BW/2,y:sy+bh/2+4,"text-anchor":"middle","font-size":10,"font-weight":600,fill:darken(dom.col,0.38)});vl.textContent=Math.round(pct*100)+"%";svg.appendChild(vl);}
-    r.addEventListener("mouseenter",function(e){showTip("<b>"+d.level+"</b> — "+dom.label+"<br/>"+Math.round(pct*100)+"% of level ("+v.toLocaleString()+" MCQs)",e);});
+    r.addEventListener("mouseenter",function(e){showTip("<b>"+d.level+"</b>, "+dom.label+"<br/>"+Math.round(pct*100)+"% of level ("+v.toLocaleString()+" MCQs)",e);});
     r.addEventListener("mousemove",moveTip);r.addEventListener("mouseleave",hideTip);
     svg.appendChild(r);
   });

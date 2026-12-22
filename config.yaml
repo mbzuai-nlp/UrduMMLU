@@ -2,7 +2,7 @@
 # Text LLM 0-Shot Experiment Configuration
 # ============================================================
 # Enable/disable individual models by setting `enabled: true/false`
-# Run: python src/run_text_experiment.py --config config_text.yaml
+# Run: python src/run_experiment.py --config config.yaml
 
 # -------------------- Experiment Settings --------------------
 experiment:

@@ -7,145 +7,126 @@
 <h3 align="center">A Massive Multitask Benchmark for Urdu Language Understanding</h3>
 
 <p align="center">
-  <a href="https://huggingface.co/datasets/MBZUAI/UrduMMLU"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-FFD21E?style=for-the-badge" alt="Hugging Face Dataset"></a>
-  <a href="https://arxiv.org/abs/2606.07167"><img src="https://img.shields.io/badge/Paper-arXiv-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
-  <a href="https://mbzuai-nlp.github.io/UrduMMLU/"><img src="https://img.shields.io/badge/Project-Website-1F6FEB?style=for-the-badge" alt="Project Website"></a>
-  <img src="https://img.shields.io/badge/Questions-26%2C431-4C9A2A?style=for-the-badge" alt="Questions">
-  <img src="https://img.shields.io/badge/Language-Urdu-0E7C3A?style=for-the-badge" alt="Language: Urdu">
-  <br>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-GPL%203.0-3776AB?style=flat-square" alt="Code License: GPL 3.0"></a>
-  <a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://img.shields.io/badge/Data-CC%20BY%204.0-A41E11?style=flat-square" alt="Data License: CC BY 4.0"></a>
-  <a href=".github/workflows/hf-push.yml"><img src="https://img.shields.io/badge/GitHub%20Action-HF%20Upload-2088FF?style=flat-square&logo=github-actions&logoColor=white" alt="HF Upload Action"></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/Models%20Evaluated-30-orange?style=flat-square" alt="Models Evaluated">
+  <b>Ahmer Tabassum</b><sup>*</sup> · <b>Sarfraz Ahmad</b><sup>*</sup> · <b>Hasan Iqbal</b><sup>*</sup> ·
+  <b>Owais Aijaz</b> · <b>Momina Ahsan</b> · <b>Preslav Nakov</b><br>
+  MBZUAI · <sup>*</sup>Equal contribution
 </p>
 
-## Table of Contents
+<p align="center">
+  <a href="https://aclanthology.org/2026.emnlp-main.450/"><img src="https://img.shields.io/badge/Paper-ACL%20Anthology-ED1C24?logo=openaccess&logoColor=white" alt="Paper"></a>
+  <a href="https://huggingface.co/datasets/MBZUAI/UrduMMLU"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E?logo=huggingface&logoColor=white" alt="Dataset"></a>
+  <a href="https://mbzuai-nlp.github.io/UrduMMLU/"><img src="https://img.shields.io/badge/Project-Website-1F6FEB?logo=googlechrome&logoColor=white" alt="Project Website"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-4B9E46?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTguNzUuNzVWMmguOTg1Yy4zMDQgMCAuNjAzLjA4Ljg2Ny4yMzFsMS4yOS43MzZjLjAzOC4wMjIuMDguMDMzLjEyNC4wMzNoMi4yMzRhLjc1Ljc1IDAgMCAxIDAgMS41aC0uNDI3bDIuMTExIDQuNjkyYS43NS43NSAwIDAgMS0uMTU0LjgzOGwtLjUzLS41My41MjkuNTMxLS4wMDEuMDAyLS4wMDIuMDAyLS4wMDYuMDA2LS4wMDYuMDA1LS4wMS4wMS0uMDQ1LjA0Yy0uMjEuMTc2LS40NDEuMzI3LS42ODYuNDVDMTQuNTU2IDEwLjc4IDEzLjg4IDExIDEzIDExYTQuNDk4IDQuNDk4IDAgMCAxLTIuMDIzLS40NTQgMy41NDQgMy41NDQgMCAwIDEtLjY4Ni0uNDVsLS4wNDUtLjA0LS4wMTYtLjAxNS0uMDA2LS4wMDYtLjAwNC0uMDA0di0uMDAxYS43NS43NSAwIDAgMS0uMTU0LS44MzhMMTIuMTc4IDQuNWgtLjE2MmMtLjMwNSAwLS42MDQtLjA3OS0uODY4LS4yMzFsLTEuMjktLjczNmEuMjQ1LjI0NSAwIDAgMC0uMTI0LS4wMzNIOC43NVYxM2gyLjVhLjc1Ljc1IDAgMCAxIDAgMS41aC02LjVhLjc1Ljc1IDAgMCAxIDAtMS41aDIuNVYzLjVoLS45ODRhLjI0NS4yNDUgMCAwIDAtLjEyNC4wMzNsLTEuMjg5LjczN2MtLjI2NS4xNS0uNTY0LjIzLS44NjkuMjNoLS4xNjJsMi4xMTIgNC42OTJhLjc1Ljc1IDAgMCAxLS4xNTQuODM4bC0uNTMtLjUzLjUyOS41MzEtLjAwMS4wMDItLjAwMi4wMDItLjAwNi4wMDYtLjAxNi4wMTUtLjA0NS4wNGMtLjIxLjE3Ni0uNDQxLjMyNy0uNjg2LjQ1QzQuNTU2IDEwLjc4IDMuODggMTEgMyAxMWE0LjQ5OCA0LjQ5OCAwIDAgMS0yLjAyMy0uNDU0IDMuNTQ0IDMuNTQ0IDAgMCAxLS42ODYtLjQ1bC0uMDQ1LS4wNC0uMDE2LS4wMTUtLjAwNi0uMDA2LS4wMDQtLjAwNHYtLjAwMWEuNzUuNzUgMCAwIDEtLjE1NC0uODM4TDIuMTc4IDQuNUgxLjc1YS43NS43NSAwIDAgMSAwLTEuNWgyLjIzNGEuMjQ5LjI0OSAwIDAgMCAuMTI1LS4wMzNsMS4yODgtLjczN2MuMjY1LS4xNS41NjQtLjIzLjg2OS0uMjNoLjk4NFYuNzVhLjc1Ljc1IDAgMCAxIDEuNSAwWm0yLjk0NSA4LjQ3N2MuMjg1LjEzNS43MTguMjczIDEuMzA1LjI3M3MxLjAyLS4xMzggMS4zMDUtLjI3M0wxMyA2LjMyN1ptLTEwIDBjLjI4NS4xMzUuNzE4LjI3MyAxLjMwNS4yNzNzMS4wMi0uMTM4IDEuMzA1LS4yNzNMMyA2LjMyN1oiLz48L3N2Zz4%3D" alt="License"></a>
+</p>
 
-- [TL;DR](#tldr)
-- [Dataset at a glance](#dataset-at-a-glance)
-- [How it's built](#how-its-built)
-- [Repository layout](#repository-layout)
-- [Evaluation](#evaluation)
-- [Setup](#setup)
-- [License](#license)
-- [Citation](#citation)
+**UrduMMLU** is a human-curated benchmark of **26,389** multiple-choice questions written
+natively in Urdu. Questions come from Pakistani secondary and higher-secondary curricula
+(SSC-I to HSSC-II) and cover the humanities, social sciences, STEM, professional studies,
+and general knowledge. Unlike machine-translated MMLU variants, every item comes from native
+Urdu exam and practice material and was cleaned, deduplicated, and human-verified.
 
-## TL;DR
-
-A massive, human-curated multiple-choice benchmark for **Urdu** language understanding —
-**26,389** native Urdu questions spanning Pakistani secondary and higher-secondary
-curricula (SSC-I through HSSC-II) across the humanities, social sciences, STEM,
-professional studies, and general knowledge.
-
-This repository holds the **build pipeline, evaluation harness, and source code**.
-The released dataset lives on the Hugging Face Hub at
-[`MBZUAI/UrduMMLU`](https://huggingface.co/datasets/MBZUAI/UrduMMLU):
-
-```python
-from datasets import load_dataset
-
-ds = load_dataset("MBZUAI/UrduMMLU", split="test")
-```
+This repository holds the build pipeline and evaluation code. The dataset is on the
+Hugging Face Hub at [`MBZUAI/UrduMMLU`](https://huggingface.co/datasets/MBZUAI/UrduMMLU).
 
 ## Dataset at a glance
 
-|           |                                                                          |
-| --------- | ------------------------------------------------------------------------ |
-| Questions | 26,389                                                                   |
-| Language  | Urdu (`ur`)                                                              |
-| Format    | Single-answer multiple choice (4 options)                                |
-| Levels    | SSC-I, SSC-II, HSSC-I, HSSC-II                                           |
-| Domains   | 5 (Humanities, Social Sciences, STEM, Profession, Other) — 26 subdomains |
-| Sources   | 9 native Urdu exam & practice repositories + provincial boards           |
+|           |                                                                                         |
+| --------- | --------------------------------------------------------------------------------------- |
+| Questions | 26,389                                                                                  |
+| Language  | Urdu (`ur`)                                                                             |
+| Format    | Single-answer multiple choice, 4 options (A to D)                                       |
+| Levels    | SSC-I, SSC-II, HSSC-I, HSSC-II                                                          |
+| Domains   | 5 (Humanities, Social Sciences, STEM, Profession, Other), 26 subdomains                 |
+| Sources   | 9: Ustad 360, MCQ Times, TestPoint PK, eTest, FBISE, ExamAunty, GoTest, PakMCQs, BISE Multan |
 
-Unlike machine-translated MMLU variants, every item is sourced from **native Urdu**
-exam material, then cleaned, de-duplicated, schema-normalized, and human-verified.
+## Pipeline
 
-## How it's built
+<p align="center">
+  <img src="assets/pipeline.svg" alt="UrduMMLU construction pipeline and domain breakdown" width="100%">
+</p>
 
-The benchmark is produced by a **27-stage pipeline**. Each stage is a small, idempotent
-module under `src/<stage>/` that reads `data/<N>-<name>/` and writes the next stage —
-so any single transform can be re-run without disturbing the rest. The numeric prefix
-on each `data/` directory is its step badge.
+The 16 stages above run in code as 27 numbered snapshots, `data/1-raw` to `data/27-hf`.
+Each stage is a module under `src/<stage>/` that reads one snapshot and writes the next,
+so any step can be re-run on its own.
 
-| Phase                    | Stages                                 | What happens                                                                                                                                                          |
-| ------------------------ | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Collection**           | `1-raw` → `3-consolidated`             | Scrape & merge raw MCQs from web sources and OCR'd exam PDFs                                                                                                          |
-| **Normalization**        | `4-rtl-aligned` → `14-bidi-isolated`   | RTL alignment, quote/character/punctuation normalization, schema canonicalization, option-prefix stripping, blank normalization, exact & fuzzy dedup, bidi isolation |
-| **Filtering & sampling** | `15-english-filtered` → `17-batching`  | Drop non-Urdu rows, cap per-subdomain counts, build annotation batches                                                                                               |
-| **Annotation**           | `18-assignments` → `22-final-combined` | Group-aware dual annotation, then combine & finalize annotator verdicts                                                                                              |
-| **Release**              | `23-anonymize` → `27-hf`               | Anonymize annotators, final dedup, then split into the eval snapshot (`26-eval`) and the published release (`27-hf`)                                                  |
+| Phase                | Snapshots                               | What happens                                                                 |
+| -------------------- | --------------------------------------- | ---------------------------------------------------------------------------- |
+| Collection           | `1-raw` to `3-consolidated`             | Scrape web sources, OCR exam PDFs, merge                                     |
+| Normalization        | `4-rtl-aligned` to `14-bidi-isolated`   | Text and schema normalization, exact and fuzzy dedup, bidi isolation         |
+| Filtering, sampling  | `15-english-filtered` to `17-batching`  | Drop non-Urdu rows, cap per-subdomain counts, build annotation batches       |
+| Annotation           | `18-assignments` to `22-final-combined` | Dual annotation by subject-matched annotators, keep consensus items          |
+| Release              | `23-anonymize` to `27-hf`               | Anonymize, final dedup, build eval snapshot and Hugging Face release         |
 
-The pipeline ends in two sibling snapshots, both slim `KEEP_KEYS` views of the final data:
+The last two snapshots are what downstream code uses:
 
-- [`data/26-eval/`](data/26-eval/) — **evaluation snapshot** with the **original ids**,
-  unsorted. Every eval config points here, so locked results join back by `id`. Built by
-  [`src/eval_snapshot/build.py`](src/eval_snapshot/build.py); holds `mcqs.json`,
-  `mcqs_eval.jsonl` (flattened for lm-eval), `mcqs_dev.json` (few-shot pool), and
-  `id_map.json` (the `27-hf → 26-eval` id crosswalk).
-- [`data/27-hf/`](data/27-hf/) — the **Hugging Face release**, sorted by domain →
-  subdomain and **renumbered `0…N`**. Built by [`src/hf/build.py`](src/hf/build.py) from
-  `26-eval`; holds `urdummlu.json`, `stats.json`, the dataset card, and logo. This is the
-  only folder published to the Hub.
+- [`data/26-eval/`](data/26-eval/): evaluation snapshot with the original ids. All eval
+  configs read from here. Also holds `mcqs_eval.jsonl` (lm-eval input), `mcqs_dev.json`
+  (few-shot pool), and `id_map.json` (id crosswalk to `27-hf`).
+- [`data/27-hf/`](data/27-hf/): the published release, sorted by domain and subdomain and
+  renumbered from 0. A GitHub Action pushes this folder to the Hub on every change.
 
 ## Repository layout
 
 ```
-urdu-mmlu/
-├── data/              # pipeline stages 1-27
-├── src/               # one module per pipeline stage (+ ocr/, analysis/)
-├── web/               # the public site (landing, annotator, admin, preview)
-├── scripts/           # build_site.py, deploy.py, prep_lm_eval.py
-├── docs/              # generated leaderboard / site assets
-├── config.yaml        # LLM evaluation experiment config
-└── eval.sh            # lm-evaluation-harness runner (0/3/5-shot)
-```
-
-## Evaluation
-
-Treat each item as a single-answer MCQ: present `question` + `options`, compare the
-model's chosen key against `correct_key`. **Exact-match accuracy** is the primary metric;
-we recommend reporting it broken down by `domain` and `level`.
-
-**Open models** (via [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)):
-
-```bash
-bash eval.sh        # runs 0/3/5-shot tasks; results in output/lm_eval/
-```
-
-**API models** (0-shot, Urdu & English prompts):
-
-```bash
-python src/run_experiment.py --config config.yaml
+UrduMMLU/
+├── data/        # pipeline snapshots 1-27
+├── src/         # one module per stage, plus ocr/ and analysis/
+├── web/         # annotation tool (annotator, admin, preview)
+├── docs/        # project website and leaderboard
+├── scripts/     # build_site.py, deploy.py, prep_lm_eval.py
+├── config.yaml  # API and open-model 0-shot eval config
+└── eval.sh      # lm-evaluation-harness runner (1/3/5-shot)
 ```
 
 ## Setup
 
 ```bash
-git clone git@github.com:mbzuai-nlp/urdu-mmlu.git
-cd urdu-mmlu
-pip install -r requirements.txt      # or: uv sync
+git clone git@github.com:mbzuai-nlp/UrduMMLU.git
+cd UrduMMLU
+pip install -r requirements.txt   # or: uv sync
 ```
 
-Provide API keys for any providers you use (page classification / OCR / API-model eval)
-via a `.env` file in the project root.
+Put API keys for the providers you use (OCR, API-model eval) in a `.env` file at the
+project root.
+
+## Evaluation
+
+Present `question` and `options`, then compare the model's chosen key with `correct_key`.
+The metric is exact-match accuracy, reported overall and by `domain` and `level`.
+
+```bash
+python src/run_experiment.py --config config.yaml   # 0-shot, English and Urdu prompts
+bash eval.sh                                         # 1/3/5-shot via lm-evaluation-harness
+```
 
 ## License
 
-- **Code** (the pipeline in `src/`, scripts, and harness) — [GNU GPL v3.0](LICENSE).
-- **Dataset** ([MBZUAI/UrduMMLU](https://huggingface.co/datasets/MBZUAI/UrduMMLU)) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Code: [GNU GPL v3.0](LICENSE)
+- Dataset: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Citation
 
 ```bibtex
-@misc{tabassum2026urdummlumassivemultitaskbenchmark,
-      title={UrduMMLU: A Massive Multitask Benchmark for Urdu Language Understanding},
-      author={Ahmer Tabassum and Sarfraz Ahmad and Hasan Iqbal and Owais Aijaz and Momina Ahsan and Preslav Nakov},
-      year={2026},
-      eprint={2606.07167},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2606.07167},
+@inproceedings{tabassum-etal-2026-urdummlu,
+    title = "{U}rdu{MMLU}: A Massive Multitask Benchmark for {U}rdu Language Understanding",
+    author = "Tabassum, Ahmer  and
+      Ahmad, Sarfraz  and
+      Iqbal, Hasan  and
+      Aijaz, Owais  and
+      Ahsan, Momina  and
+      Nakov, Preslav",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.450/",
+    doi = "10.18653/2026.emnlp-main.450",
+    pages = "10341--10370",
+    ISBN = "979-8-89176-459-0"
 }
 ```

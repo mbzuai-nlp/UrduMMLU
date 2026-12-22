@@ -31,7 +31,7 @@ TABLES_DIR = REPO_ROOT / "report" / "tables"
 
 # (group heading, [(csv model name, display name), ...]) in table order.
 GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
-    (r"Open-source Models: $>$ 25B Parameters", [
+    (r"Open-weight Models: $>$ 25B Parameters", [
         ("deepseek-ai__DeepSeek-V4-Flash", "DeepSeek-V4-Flash"),
         ("google__gemma-4-26B-A4B-it", "Gemma-4-26B-A4B-IT"),
         ("google__gemma-4-31B-it", "Gemma-4-31B-IT"),
@@ -41,7 +41,7 @@ GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
         ("meta-llama__Llama-4-Scout-17B-16E-Instruct", "LLaMA-4-Scout-17B-16E"),
         ("meta-llama__llama-4-maverick", "LLaMA-4-Maverick-17B-128E"),
     ]),
-    (r"Open-source Models: $\leq$ 25B Parameters", [
+    (r"Open-weight Models: $\leq$ 25B Parameters", [
         ("bigscience__bloomz-1b1", "BLOOMZ-1.1B"),
         ("bigscience__bloomz-1b7", "BLOOMZ-1.7B"),
         ("bigscience__bloomz-3b", "BLOOMZ-3B"),

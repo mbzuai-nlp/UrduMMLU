@@ -20,10 +20,10 @@ function moveTip(e){tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY-
 function hideTip(){tip.style.display="none";}
 
 const DATA=[
-  {model:"Gemini-3.5-Flash",  tier:"Proprietary",       stem:97.81,hum:85.31},
-  {model:"DeepSeek-V4-Flash", tier:"Open-source >25B",  stem:97.57,hum:67.32},
-  {model:"Gemma-2-9B-IT",     tier:"Open-source ≤25B",  stem:69.02,hum:48.08},
-  {model:"Qalb-1.0-8B",       tier:"Urdu-targeted",     stem:36.26,hum:32.72},
+  {model:"Gemini-3.5-Flash", tier:"Proprietary", stem:97.75, hum:85.49},
+  {model:"DeepSeek-V4-Flash", tier:"Open-weight >25B", stem:97.36, hum:67.30},
+  {model:"Gemma-2-9B-IT", tier:"Open-weight ≤25B", stem:69.02, hum:48.21},
+  {model:"Qalb-1.0-8B", tier:"Urdu-targeted", stem:30.59, hum:31.39},
 ];
 const C_STEM=PALETTE["STEM"],C_HUM=PALETTE["Humanities"];
 const svg=document.getElementById("c");

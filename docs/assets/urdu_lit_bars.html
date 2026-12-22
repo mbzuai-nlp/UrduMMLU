@@ -20,10 +20,10 @@ function moveTip(e){tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY-
 function hideTip(){tip.style.display="none";}
 
 const DATA=[
-  {model:"Qalb-1.0-8B",    tier:"Urdu-targeted",   en:27.1,ur:31.9},
-  {model:"Alif-1.0-8B",    tier:"Urdu-targeted",   en:20.5,ur:27.9},
-  {model:"Qwen3-8B",       tier:"Open-source ≤25B",en:30.8,ur:17.4},
-  {model:"Ministral-3-8B", tier:"Open-source ≤25B",en:39.4,ur:39.4},
+  {model:"Qalb-1.0-8B", tier:"Urdu-targeted", en:27.1, ur:31.2},
+  {model:"Alif-1.0-8B", tier:"Urdu-targeted", en:20.5, ur:27.2},
+  {model:"Qwen3-8B", tier:"Open-weight ≤25B", en:30.8, ur:17.4},
+  {model:"Ministral-3-8B", tier:"Open-weight ≤25B", en:39.4, ur:39.4},
 ];
 const C_EN=PALETTE["Humanities"],C_UR=PALETTE["Social Sciences"];
 const YMAX=50;
@@ -39,7 +39,7 @@ for(let v=0;v<=YMAX;v+=10){
 const yl=s("text",{transform:"rotate(-90)",x:-(MT+CH/2),y:14,"text-anchor":"middle","font-size":11,fill:"#666"});
 yl.textContent="Accuracy (%) on Urdu Literature";svg.appendChild(yl);
 const tt=s("text",{x:ML+CW/2,y:28,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#1a1a1a"});
-tt.textContent="Urdu Literature Accuracy — 8B-class Models";svg.appendChild(tt);
+tt.textContent="Urdu Literature Accuracy, 8B-class Models";svg.appendChild(tt);
 
 const BW=36,GAP=8,GW=BW*2+GAP,GSPACE=52;
 const TW=DATA.length*(GW+GSPACE)-GSPACE;

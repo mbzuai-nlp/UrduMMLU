@@ -227,8 +227,9 @@ tmp/
 data/
 report/
 tools/
-assets/
+assets/*
 !assets/logo.svg
+!assets/pipeline.svg
 .vscode/
 .venv/
 .DS_Store
